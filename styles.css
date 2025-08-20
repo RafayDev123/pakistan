@@ -1,0 +1,433 @@
+/* Pakistan Independence Day Design System - Green & White Theme */
+
+:root {
+    /* Pakistan themed colors */
+    --primary-color: hsl(160, 95%, 8%);
+    --primary-light: hsl(160, 60%, 25%);
+    --primary-glow: hsl(160, 80%, 15%);
+    --accent-color: hsl(45, 100%, 70%);
+    --white: hsl(0, 0%, 100%);
+    --light-gray: hsl(160, 20%, 96%);
+    --muted: hsl(160, 30%, 40%);
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--primary-glow));
+    --gradient-hero: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    
+    /* Shadows */
+    --shadow-elegant: 0 10px 30px -10px rgba(20, 83, 45, 0.2);
+    --shadow-glow: 0 0 40px rgba(20, 83, 45, 0.3);
+    --shadow-card: 0 4px 20px -2px rgba(20, 83, 45, 0.1);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Global Styles */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--primary-color);
+}
+
+/* Custom Bootstrap Overrides */
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.text-accent {
+    color: var(--accent-color) !important;
+}
+
+.text-muted {
+    color: var(--muted) !important;
+}
+
+/* Custom Button Styles */
+.btn-hero {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+}
+
+.btn-hero:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-patriot {
+    background: var(--accent-color);
+    color: var(--primary-color);
+    border: none;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.btn-patriot:hover {
+    background: var(--accent-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elegant);
+}
+
+/* Navigation Styles */
+.navbar {
+    backdrop-filter: blur(10px);
+    background: rgba(20, 83, 45, 0.95) !important;
+    box-shadow: var(--shadow-card);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--accent-color) !important;
+}
+
+/* Hero Section */
+.hero-section {
+    height: 100vh;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light)),
+                url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1920&h=1080&fit=crop') center/cover;
+    background-blend-mode: overlay;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(20, 83, 45, 0.7);
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Icons */
+.star-icon, .arrow-right, .calendar-icon, .play-icon, 
+.flag-icon, .users-icon, .globe-icon, .sparkles-icon,
+.book-icon, .heart-icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.star-icon {
+    width: 48px;
+    height: 48px;
+    background: radial-gradient(circle, var(--accent-color) 30%, transparent 30%);
+    border-radius: 50%;
+    position: relative;
+}
+
+.star-icon::before {
+    content: "★";
+    position: absolute;
+    top: 45%;
+    left: 45%;
+    transform: translate(-50%, -50%);
+    color: var(--primary-color);
+    font-size: 24px;
+}
+
+.play-icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    position: relative;
+    margin: 0 auto 1rem;
+}
+
+.play-icon::before {
+    content: "▶";
+    position: absolute;
+    top: 50%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 24px;
+}
+
+.flag-icon::before { content: "🏴"; font-size: 32px; }
+.users-icon::before { content: "👥"; font-size: 32px; }
+.globe-icon::before { content: "🌍"; font-size: 32px; }
+.sparkles-icon::before { content: "✨"; font-size: 32px; }
+.book-icon::before { content: "📚"; font-size: 48px; }
+.heart-icon::before { content: "❤️"; font-size: 48px; }
+.calendar-icon::before { content: "📅"; }
+.arrow-right::before { content: "→"; }
+
+/* Video Containers */
+.video-container {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+}
+
+.video-container:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-glow);
+}
+
+.video-placeholder {
+    aspect-ratio: 16/9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.video-placeholder:hover {
+    transform: scale(1.02);
+}
+
+/* Icon Circles */
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    background: rgba(20, 83, 45, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    transition: var(--transition-smooth);
+}
+
+.highlight-card:hover .icon-circle {
+    background: rgba(20, 83, 45, 0.2);
+    transform: scale(1.1);
+}
+
+/* Card Styles */
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: var(--transition-smooth);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-glow) !important;
+}
+
+.highlight-card {
+    cursor: pointer;
+}
+
+.highlight-card:hover {
+    background: rgba(20, 83, 45, 0.02);
+}
+
+/* Background Utilities */
+.bg-gradient-primary {
+    background: var(--gradient-primary) !important;
+}
+
+.bg-light {
+    background-color: var(--light-gray) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .display-1 {
+        font-size: 3rem;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .hero-section {
+        height: 100vh;
+        padding-top: 80px;
+    }
+    
+    .star-icon {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .star-icon::before {
+        font-size: 16px;
+    }
+    
+    .play-icon {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .play-icon::before {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 576px) {
+    .display-1 {
+        font-size: 2.5rem;
+    }
+    
+    .lead {
+        font-size: 1.1rem;
+    }
+    
+    .btn-lg {
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* Animation Enhancements */
+.card, .video-container, .btn {
+    transition: var(--transition-smooth);
+}
+
+.card:hover, .video-container:hover {
+    transform: translateY(-5px);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-gray);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-light);
+}
+
+.d-flex.align-items-center.justify-content-center.mb-4.aos-init.aos-animate {
+    padding-top: 170px;
+}
+
+.img-fluid {
+    /* max-width: 100%; */
+    height: auto;
+    width: 100%;
+}
+
+.col-lg-6.new.aos-init.aos-animate{
+    text-align: center;
+}
+
+::selection{
+    color: #FFFFFF;
+    background-color: #74e26a;
+}
+
+img.img-fluid.rounded.shadow.style-1 {
+    width: 100%;
+}
+
+.icon{
+    font-size: 35px;
+    color: #74e26a;
+}
+
+a.btn.btn-outline-primary {
+    color: #74e26a;
+    border: 2px solid #74e26a !important;
+}
+
+a.btn.btn-outline-primary:hover{
+    background-color: #74e26a;
+    color: #FFFFFF;
+}
+
+.icon-2{
+    padding-bottom: 15px;
+}
+
+a.btn.btn-hero.btn-lg.new-btn{
+        color: #74e26a;
+    border: 2px solid #74e26a !important;
+    background: 0;
+}
+
+a.btn.btn-hero.btn-lg.new-btn:hover{
+    background-color: #74e26a;
+    color: #FFFFFF;
+}
+
+p.card-text.para-style {
+    max-width: 82%;
+    margin: auto;
+}
+
+.card-body.card-body-style {
+    padding-bottom: 32px !important;
+}
+
+.card-body.new-color {
+    color: #fff;
+    padding-bottom: 17px;
+}
+
+.new-color-2{
+    color: #fff;
+}
+
+.new-padding {
+    padding: 50px 30px;
+}
+
+p.text-center.fotter-para {
+    margin: 0;
+    padding: 20px 0;
+    font-size: 18px;
+    color: #000;
+    font-weight: 500;
+}
+
+.footer{
+    background-color: #74e26a;
+}
